@@ -1,95 +1,112 @@
-import React from 'react';
-import './Projects.css';
-import { BsLinkedin } from "react-icons/bs";
-import { SiGmail } from "react-icons/si";
-import { BsGithub } from "react-icons/bs";
-import { SiHtml5 } from "react-icons/si";
-import { SiCss3 } from "react-icons/si";
-import { SiJavascript } from "react-icons/si";
-import { GrReactjs } from "react-icons/gr";
-import { useEffect } from 'react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import ProjectCard from '../components/ProjectCard';
 
-
-function Projects() {
-
+export default function Projects() {
   const [repos, setRepos] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch('https://api.github.com/users/mustafadagli0/repos')
-      .then(response => response.json())
-      .then(data => {
-        setRepos(data);
+    let cancelled = false;
+
+    fetch('https://api.github.com/users/mustafadagli0/repos?sort=updated&per_page=100')
+      .then((response) => {
+        if (!response.ok) throw new Error('GitHub API yanıtı başarısız');
+        return response.json();
       })
-      .catch(error => {
-        console.error("Hata oluştu:", error);
+      .then((data) => {
+        if (!cancelled) {
+          setRepos(Array.isArray(data) ? data : []);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(err.message);
+          setLoading(false);
+        }
       });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
-  return (
-    <>
+
+  if (loading) {
+    return (
       <div className="page">
-        <header className="header">
-          <SiHtml5 className='ıconSoft' />
-          <SiCss3 className='ıconSoft' />
-          <SiJavascript className='ıconSoft' />
-          <GrReactjs className='ıconSoft' />
-          <img style={{ width: '40px', display: 'inline-block', marginBottom: '-10px', marginLeft: '-75px' }} src="/avataaars.svg"></img>
-          <h3 style={{ color: '#404040', display: 'inline-block' }}>Mustafa Dağlı</h3>
-          <nav className="nav">
-            <a href='/'>Home</a>
-          </nav>
-        </header>
-
-        <section id="about" className="section">
-          <h2 style={{ color: '#404040' }}>My Projects</h2>
-          <div>
-            <ul className='projectsUl'>
-                  
-              <ul className='projectsUl'>
-                {repos
-                  .slice()
-                  .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
-                  .map(repo => (
-                    <div className='projectsList' onClick={() => window.open(repo.html_url, '_blank')} key={repo.id} >
-                      <a className='projectsName' href={repo.html_url} target="_blank" rel="noopener noreferrer">
-                        {repo.name}
-                      </a>
-                      <a style={{ display: 'flex', justifyContent: 'right', textDecoration: 'none', color: '#606060' }} href="">{repo.stargazers_count}★</a>
-                      <a style={{ display: 'flex', justifyContent: 'right', textDecoration: 'none', color: 'black' }} href=""> {repo.language || 'N/A'}</a>
-                    </div>
-                  ))}
-              </ul>
-            </ul>
+        <div className="container">
+          <div className="section-header">
+            <h2>My Projects</h2>
+            <p>GitHub üzerinden projelerim yükleniyor...</p>
           </div>
-
-        </section>
-
-
-        <section id="contact" className="section">
-          <h2 style={{ color: '#404040' }}>Contact</h2>
-
-
-          <div className='communication'>
-            <SiGmail className='ıcon' />
-            Mail:<a className='mail' href="mailto:mustafa.dagli011@gmail.com">mustafa.dagli011@gmail.com</a>
+          <div className="state-container">
+            <div className="state-icon">⏳</div>
+            <h3>Yükleniyor</h3>
+            <p>Projeleriniz GitHub'dan getiriliyor, lütfen bekleyin.</p>
           </div>
-          <div className='communication'>
-            <BsLinkedin className='ıcon' />
-            Linkedln:<a className='mail' target='_blank' href="https://www.linkedin.com/in/mustafa-da%C4%9Fl%C4%B1-3a550b2a6/?trk=opento_sprofile_details">www.linkedin.com/in/mustafa-dağlı-3a550b2a6</a>
-          </div>
-          <div className='communication'>
-            <BsGithub className='ıcon' />
-            GitHub:<a className='mail' target='_blank' href="https://github.com/mustafadagli0?tab=repositories">https://github.com/mustafadagli0</a>
-          </div>
-
-        </section>
-
-        <footer className="footer">
-          © 2025 Mustafa Dağlı
-        </footer>
+        </div>
       </div>
-    </>
-  )
-}
+    );
+  }
 
-export default Projects
+  if (error) {
+    return (
+      <div className="page">
+        <div className="container">
+          <div className="section-header">
+            <h2>My Projects</h2>
+            <p>Projeler yüklenirken bir hata oluştu.</p>
+          </div>
+          <div className="state-container">
+            <div className="state-icon">⚠️</div>
+            <h3>Hata Oluştu</h3>
+            <p>{error}</p>
+            <button
+              className="btn btn-primary"
+              onClick={() => window.location.reload()}
+            >
+              Yeniden Dene
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (repos.length === 0) {
+    return (
+      <div className="page">
+        <div className="container">
+          <div className="section-header">
+            <h2>My Projects</h2>
+            <p>Henüz proje bulunamadı.</p>
+          </div>
+          <div className="state-container">
+            <div className="state-icon">📭</div>
+            <h3>Proje Bulunamadı</h3>
+            <p>Bu kullanıcı adıyla ilgili herhangi bir depo gösterilemiyor.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="page">
+      <div className="container">
+        <div className="section-header">
+          <h2>My Projects</h2>
+          <p>
+            GitHub profilimdeki açık kaynak ve kişisel projelerimi burada bulabilirsiniz.
+          </p>
+        </div>
+        <div className="projects-grid">
+          {repos.map((repo) => (
+            <ProjectCard key={repo.id} repo={repo} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

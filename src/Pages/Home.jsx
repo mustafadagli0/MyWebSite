@@ -1,71 +1,85 @@
-import './Home.css'
-import { BsLinkedin } from "react-icons/bs";
-import { SiGmail } from "react-icons/si";
-import { BsGithub } from "react-icons/bs";
-import { SiHtml5 } from "react-icons/si";
-import { SiCss3 } from "react-icons/si";
-import { SiJavascript } from "react-icons/si";
-import { GrReactjs } from "react-icons/gr";
-import { FaPython } from "react-icons/fa";
+import SkillSection from '../components/SkillSection';
+import ContactSection from '../components/ContactSection';
 
-
-
-function Home() {
+export default function Home() {
   return (
-    
     <div className="page">
-      <header className="header">
-      <SiHtml5 className='ıconSoft' />
-      <SiCss3 className='ıconSoft' />
-      <SiJavascript className='ıconSoft'/>
-      <GrReactjs className='ıconSoft'/>
-      <FaPython className='ıconSoft'/>
-      <img style={{width:'40px', display:'inline-block', marginBottom:'-10px',marginLeft:'-75px'}} src="/avataaars.svg"></img>
-       <h3 style={{color:'#404040',display:'inline-block'}}>Mustafa Dağlı</h3>
-        <nav className="nav">
-          <a href="/Projects">Projects</a>
-        </nav>
-       
-      </header>
+      <section className="hero">
+        <div className="hero-bg" aria-hidden="true" />
+        <div className="hero-content container">
+          <div className="hero-badge">
+            <span aria-hidden="true">▲</span> Frontend Developer
+          </div>
+          <h1>
+            Merhaba, ben <span className="gradient">Mustafa Dağlı</span>
+          </h1>
+          <p>
+            3. sınıf Bilgisayar Mühendisliği öğrencisi. React, HTML5, CSS3 ve JavaScript
+            ekosisteminde etkili kullanıcı deneyimleri geliştiriyorum. Python ve Yapay
+            Zeka alanlarında becerilerimi geliştirmeye devam ediyorum.
+          </p>
+          <div className="hero-actions">
+            <a href="/Projects" className="btn btn-primary">
+              Projelerimi Görüntüle
+            </a>
+            <a href="mailto:mustafa.dagli011@gmail.com" className="btn btn-outline">
+              Bana Ulaşın
+            </a>
+          </div>
+        </div>
+      </section>
 
       <section id="about" className="section">
-        <h2 style={{color:'#404040'}}>About Me</h2>
-        <p>
-          I am a 3rd-year Computer Engineering student dedicated to building impactful software solutions through data-driven approaches. With a strong background of over 2 years in the JavaScript ecosystem (React, HTML5, CSS3), I specialize in creating intuitive user experiences and scalable frontend architectures.
-
-          My academic journey included an international exchange program in Poland, which significantly enhanced my technical adaptability and my ability to work effectively in diverse, multicultural teams.
-
-          Currently, I am expanding my expertise into Python and Artificial Intelligence. My goal is to combine my full-stack development skills with machine learning to build intelligent applications that solve complex real-world problems. I am a solution-oriented developer, an active GitHub contributor, and a lifelong learner committed to writing clean, efficient code.
-        </p>
+        <div className="container">
+          <div className="section-header">
+            <h2>About Me</h2>
+            <p>
+              Yazılım geliştirme tutkumu paylaştığım, sürekli öğrenmeyi seven bir
+              geliştiriciyim.
+            </p>
+          </div>
+          <div className="about-grid">
+            <div className="about-card">
+              <h3>Hakkımda</h3>
+              <p>
+                3. sınıf Bilgisayar Mühendisliği öğrencisi olarak veri odaklı
+                yaklaşımlarla etkili yazılım çözümleri geliştiriyorum. JavaScript
+                ekosisteminde (React, HTML5, CSS3) 2'den fazla yıl deneyimime
+                sahibim. Sezgisel kullanıcı deneyimleri ve ölçeklenebilir frontend
+                mimarileri yaratma konusunda uzmanlaşmış bulunuyorum.
+              </p>
+              <p>
+                Polonya'da yaptığım uluslararası exchange programı, teknik uyum
+                kapasitemi ve kültürler arası çalışma yetimi önemli ölçüde
+                geliştirdi. Şu an Python ve Yapay Zeka alanlarında uzmanlaşarak,
+                full-stack geliştirme becerilerimi makine öğrenmesiyle birleştirerek
+                karmaşık gerçek dünya problemlerini çeren akıllı uygulamalar
+                geliştirmeyi hedefliyorum.
+              </p>
+            </div>
+            <div className="about-card">
+              <h3>İstatistikler</h3>
+              <div className="about-stats">
+                <div className="stat-item">
+                  <div className="number">2+</div>
+                  <div className="label">Yıl Deneyim</div>
+                </div>
+                <div className="stat-item">
+                  <div className="number">1</div>
+                  <div className="label">Uluslararası Program</div>
+                </div>
+                <div className="stat-item">
+                  <div className="number">1</div>
+                  <div className="label">Hedef: AI + Full-Stack</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-  
-
-      <section id="contact" className="section">
-        <h2 style={{color:'#404040'}}>Contact</h2>
-        
-
-          <div className='communication'>
-          <SiGmail className='ıcon' /> 
-            Mail:<a className='mail' href="mailto:mustafa.dagli011@gmail.com">mustafa.dagli011@gmail.com</a>
-          </div>
-          <div className='communication'>
-          <BsLinkedin className='ıcon'/>
-            Linkedln:<a className='mail' target='_blank' href="https://www.linkedin.com/in/mustafa-da%C4%9Fl%C4%B1-3a550b2a6/?trk=opento_sprofile_details">www.linkedin.com/in/mustafa-dağlı-3a550b2a6</a>
-          </div>
-          <div className='communication'>
-          <BsGithub className='ıcon'/>
-            GitHub:<a className='mail' target='_blank' href="https://github.com/mustafadagli0?tab=repositories">https://github.com/mustafadagli0</a>
-          </div>
-        
-      </section>
-
-      <footer className="footer">
-        © 2025 Mustafa Dağlı
-      </footer>
+      <SkillSection />
+      <ContactSection />
     </div>
-   
-  )
+  );
 }
-
-export default Home
