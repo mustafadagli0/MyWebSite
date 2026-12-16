@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BsMenu, BsX } from 'react-icons/bs';
+import { BsList, BsX } from 'react-icons/bs';
 import { SiGithub, SiLinkedin, SiGmail } from 'react-icons/si';
 
 export default function Navbar({ activePath }) {
@@ -26,7 +26,7 @@ export default function Navbar({ activePath }) {
           aria-label="Mobile menu toggle"
           aria-expanded={isOpen}
         >
-          {isOpen ? <BsX /> : <BsMenu />}
+          {isOpen ? <BsX /> : <BsList />}
         </button>
 
         <div
