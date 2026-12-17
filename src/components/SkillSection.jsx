@@ -25,7 +25,7 @@ export default function SkillSection() {
             return (
               <div key={i} className="skill-item" title={skill.name}>
                 <span className="icon">
-                  <Icon />
+                  {Icon ? <Icon /> : null}
                 </span>
                 <span>{skill.name}</span>
               </div>
