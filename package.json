@@ -5,10 +5,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predeploy": "npm run build",
+    "predeploy": "npm run build:github",
     "deploy": "gh-pages -d dist",
     "dev": "vite",
     "build": "vite build",
+    "build:github": "vite build --base=/personal-website/",
     "lint": "eslint .",
     "preview": "vite preview"
   },
