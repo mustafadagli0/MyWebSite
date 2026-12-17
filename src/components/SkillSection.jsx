@@ -20,14 +20,17 @@ export default function SkillSection() {
           <p>Technologies I work with.</p>
         </div>
         <div className="skills-grid">
-          {skills.map((skill, i) => (
-            <div key={i} className="skill-item" title={skill.name}>
-              <span className="icon">
-                <skill.icon />
-              </span>
-              <span>{skill.name}</span>
-            </div>
-          ))}
+          {skills.map((skill, i) => {
+            const Icon = skill.icon;
+            return (
+              <div key={i} className="skill-item" title={skill.name}>
+                <span className="icon">
+                  <Icon />
+                </span>
+                <span>{skill.name}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
