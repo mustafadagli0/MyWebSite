@@ -1,36 +1,40 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import ProjectCard from '../components/ProjectCard';
 
 export default function Projects() {
   const [repos, setRepos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [retryCount, setRetryCount] = useState(0);
+
+  const loadRepos = useCallback(async (signal) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await fetch(
+        'https://api.github.com/users/mustafadagli0/repos?sort=updated&per_page=100',
+        { signal },
+      );
+      if (!response.ok) {
+        if (response.status === 403 || response.status === 429) {
+          throw new Error('GitHub API istek sınırına ulaşıldı. Biraz sonra tekrar deneyin.');
+        }
+        throw new Error('GitHub API yanıtı başarısız. Lütfen tekrar deneyin.');
+      }
+      const data = await response.json();
+      setRepos(Array.isArray(data) ? data.filter((repo) => !repo.private) : []);
+    } catch (err) {
+      if (err.name !== 'AbortError') setError(err.message);
+    } finally {
+      if (!signal.aborted) setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    let cancelled = false;
-
-    fetch('https://api.github.com/users/mustafadagli0/repos?sort=updated&per_page=100')
-      .then((response) => {
-        if (!response.ok) throw new Error('GitHub API yanıtı başarısız');
-        return response.json();
-      })
-      .then((data) => {
-        if (!cancelled) {
-          setRepos(Array.isArray(data) ? data : []);
-          setLoading(false);
-        }
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          setError(err.message);
-          setLoading(false);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+    const controller = new AbortController();
+    loadRepos(controller.signal);
+    return () => controller.abort();
+  }, [loadRepos, retryCount]);
 
   if (loading) {
     return (
@@ -64,7 +68,7 @@ export default function Projects() {
             <p>{error}</p>
             <button
               className="btn btn-primary"
-              onClick={() => window.location.reload()}
+              onClick={() => setRetryCount((count) => count + 1)}
             >
               Yeniden Dene
             </button>

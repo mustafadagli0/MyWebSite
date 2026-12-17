@@ -1,36 +1,27 @@
-import { SiHtml5, SiCss3, SiJavascript, SiReact, SiPython, SiGithub } from 'react-icons/si';
-import { FaNode } from 'react-icons/fa';
+const skillGroups = [
+  { title: 'Programlama', skills: ['Python', 'JavaScript', 'HTML', 'CSS'] },
+  { title: 'Web', skills: ['React', 'Firebase Authentication', 'Cloud Firestore'] },
+  { title: 'Veri ve Makine Öğrenmesi', skills: ['Pandas', 'NumPy', 'Matplotlib', 'scikit-learn'] },
+  { title: 'Yapay Zekâ ve Araçlar', skills: ['Gemini API', 'Google Gen AI SDK', 'PyPDF', 'Git', 'GitHub'] },
+];
 
 export default function SkillSection() {
-  const skills = [
-    { name: 'HTML5', Icon: SiHtml5 },
-    { name: 'CSS3', Icon: SiCss3 },
-    { name: 'JavaScript', Icon: SiJavascript },
-    { name: 'React', Icon: SiReact },
-    { name: 'Python', Icon: SiPython },
-    { name: 'Node.js', Icon: FaNode },
-    { name: 'Git', Icon: SiGithub },
-  ];
-
   return (
     <section id="skills" className="section">
       <div className="container">
         <div className="section-header">
-          <h2>Skills</h2>
-          <p>Technologies I work with.</p>
+          <h2>Teknik Beceriler</h2>
+          <p>Projelerimde kullandığım teknolojiler ve araçlar.</p>
         </div>
-        <div className="skills-grid">
-          {skills.map((skill, i) => {
-            const Icon = skill.icon;
-            return (
-              <div key={i} className="skill-item" title={skill.name}>
-                <span className="icon">
-                  {Icon ? <Icon /> : null}
-                </span>
-                <span>{skill.name}</span>
-              </div>
-            );
-          })}
+        <div className="skill-groups-grid">
+          {skillGroups.map((group) => (
+            <article className="about-card skill-group" key={group.title}>
+              <h3>{group.title}</h3>
+              <ul className="skill-tags">
+                {group.skills.map((skill) => <li key={skill}>{skill}</li>)}
+              </ul>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { BsList, BsX } from 'react-icons/bs';
-import { SiGithub, SiLinkedin, SiGmail } from 'react-icons/si';
+import { SiGithub } from 'react-icons/si';
 
-export default function Navbar({ activePath }) {
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
 
   const closeMenu = () => setIsOpen(false);
 
@@ -13,7 +14,7 @@ export default function Navbar({ activePath }) {
       <div className="navbar-inner container">
         <Link to="/" className="navbar-brand" onClick={closeMenu}>
           <img
-            src="/avataaars.svg"
+            src={`${import.meta.env.BASE_URL}avataaars.svg`}
             alt="Mustafa Dağlı"
             className="avatar"
           />
@@ -29,35 +30,26 @@ export default function Navbar({ activePath }) {
           {isOpen ? <BsX /> : <BsList />}
         </button>
 
-        <div
-          className={`nav-links ${isOpen ? 'open' : ''}`}
-          role="navigation"
-          aria-hidden={!isOpen}
-        >
+        <div className={`nav-links ${isOpen ? 'open' : ''}`}>
           <Link
             to="/"
-            className={`nav-link ${activePath === '/' ? 'active' : ''}`}
+            className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
             onClick={closeMenu}
           >
-            Home
+            Ana Sayfa
           </Link>
           <Link
             to="/Projects"
-            className={`nav-link ${activePath === '/Projects' ? 'active' : ''}`}
+            className={`nav-link ${location.pathname === '/Projects' ? 'active' : ''}`}
             onClick={closeMenu}
           >
-            Projects
+            Projeler
           </Link>
           <a
             href="https://github.com/mustafadagli0"
             target="_blank"
             rel="noopener noreferrer"
-            className="nav-link"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-            }}
+            className="nav-link nav-link-github"
           >
             <SiGithub size={18} />
             GitHub

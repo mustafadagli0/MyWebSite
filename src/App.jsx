@@ -4,9 +4,11 @@ import Home from './Pages/Home.jsx';
 import Projects from './Pages/Projects.jsx';
 import NotFound from './Pages/NotFound.jsx';
 
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 function App() {
   return (
-    <Router>
+    <Router basename={basename}>
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
